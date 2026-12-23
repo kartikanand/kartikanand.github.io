@@ -51,7 +51,41 @@ To create your environment you’ll need to install the following python package
 
 Here’s the solution I came up with :
 
-<script src="https://gist.github.com/kartikanand/fa0c6ec8d7d010e8998ab49d4b5acd7e.js"></script>
+```python
+import os
+import re
+import sys
+import requests
+
+from imgurpython import ImgurClient
+
+regex = re.compile(r'\.(\w+)$')
+# get the file extension by find the last word after a "."(dot)
+def get_extension(link):
+    ext = regex.search(link).group()
+    return ext
+  
+try:
+    album_id = sys.argv[1]
+except IndexError:
+    raise Exception('Please specify an album id')
+    
+client_id = os.getenv('IMGUR_CLIENT_ID')
+client_secret = os.getenv('IMGUR_CLIENT_SECRET')
+client = ImgurClient(client_id, client_secret)
+
+img_lst = client.get_album_images(album_id)
+for i in img_lst:
+    file_ext = get_extension(i.link)
+    resp = requests.get(i.link, stream=True)
+    
+    # create unique name by combining file id with its extension
+    file_name = i.id + file_ext
+    with open(file_name, 'wb') as f:
+        for chunk in resp.iter_content(chunk_size=1024):
+            f.write(chunk)
+```
+
 
 You’ll notice a weird function `get_extension` which depends upon a cryptic
 regex `r’\.(\w+)$’`, what this regex is doing is trying to find the last word
@@ -68,14 +102,61 @@ It’s very easy to add a progress bar using the above utility, the only thing
 that we want to do is wrap our items list with a `ProgressBar` instance, and
 just loop normally. Let me clear what I said using some code:
 
-<script src="https://gist.github.com/kartikanand/a21ce26421de9bf147900743bdfa5cc0.js"></script>
+```python
+import time
+import progressbar
+
+bar = progressbar.ProgressBar()
+for i in bar(range(100)):
+    time.sleep(0.02)
+```
+
 
 In our case, instead of iterating over numbers, we’ll iterate over the list of
 images we’re downloading. Also, while we’re doing that, why not abstract away
 the code actually downloading the images to a separate function (This will help
 us in creating a threaded version of our code as well):
 
-<script src="https://gist.github.com/kartikanand/18b11c0679bb6d01bed4c1838de3b014.js"></script>
+```python
+import os
+import re
+import sys
+import progressbar
+import requests
+
+from imgurpython import ImgurClient
+
+regex = re.compile(r'\.(\w+)$')
+# get the file extension by find the last word after a "."(dot)
+def get_extension(link):
+    ext = regex.search(link).group()
+    return ext
+
+def download_img(img):
+    file_ext = get_extension(img.link)
+    resp = requests.get(img.link, stream=True)
+    
+    # create unique name by combining file id with its extension
+    file_name = img.id + file_ext
+    with open(file_name, 'wb') as f:
+        for chunk in resp.iter_content(chunk_size=1024):
+            f.write(chunk)
+            
+try:
+    album_id = sys.argv[1]
+except IndexError:
+    raise Exception('Please specify an album id')
+    
+client_id = os.getenv('IMGUR_CLIENT_ID')
+client_secret = os.getenv('IMGUR_CLIENT_ID')
+client = ImgurClient(client_id, client_secret)
+
+img_lst = client.get_album_images(album_id)
+bar = progressbar.ProgressBar()
+for img in bar(img_lst):
+    download_img(img)Python Bits - Imgur Album downloader - First go
+```
+
 
 To run this code first set the `IMGUR_CLIENT_ID` and `IMGUR_CLIENT_SECRET`
 environment variables with the values provided by Imgur. Then you can simply use

@@ -33,7 +33,15 @@ Therefore, to get around this conundrum, the shell itself has call the `chdir`
 system call to be able to change its current working directory. The code for
 doing that is quite simple :
 
-<script src="https://gist.github.com/kartikanand/7139ea2f8555052fcb8719bab9d15c14.js"></script>
+```c
+static int cd(const char *cmd, const char **args) {
+    if (!cmd)  return -1;
+
+    int ret = chdir(args[1]);
+    return ret;
+}
+```
+
 
 Yes, that’s it. Now just for the sake of it, and to make it easier to add more
 builtins in the future, we’ll add some code to our existing shell to figure out
@@ -44,7 +52,21 @@ which will house the declarations for common functions, and also declare an
 `enum` which will correspond to all the builtins we’ll add to our shell. Right
 now it’ll have only two entries, one for `cd`, and one for null check.
 
-<script src="https://gist.github.com/kartikanand/d041b0c28d02e52f8d4a119983dde508.js"></script>
+```c
+#ifndef __BUILTINS_H_
+#define __BUILTINS_H_
+
+typedef enum {
+	BLTIN_CD, 
+	BLTIN_NONE
+} BUILTIN_CMD;
+
+BUILTIN_CMD get_builtin(const char *cmd);
+int call_builtin(BUILTIN_CMD cmd, const char **args);
+
+#endif
+```
+
 
 Now we’ll create a series of utility functions which will help in translating
 the string “cd” that we’ll get from command line to the `enum BLTIN_CD`, to the
@@ -57,7 +79,17 @@ The first function in our list takes a command string and returns an `enum`,
 this is the easiest of the bunch, we just compare the input string to predefined
 string list and return the corresponding `enum`.
 
-<script src="https://gist.github.com/kartikanand/3928e7e584736972cafbcfc3b50c1b4d.js"></script>
+```c
+BUILTIN_CMD get_builtin(const char *cmd) {
+    if (!cmd)   return BLTIN_NONE;
+
+    // successively check for each BUILTIN
+    if (strcmp(cmd, "cd") == 0)     return BLTIN_CD;
+
+    return BLTIN_NONE;
+}
+```
+
 
 Now the next function is getting the actual function pointer from the builtin
 `enum`. Now don’t get scared of the syntax you’re going to see below. A function
@@ -65,21 +97,94 @@ pointer is just a pointer to a function, and using that pointer we can call
 functions. Now there is a weird way to write functions which return a function
 pointer, I never remember it, just google when need to :P
 
-<script src="https://gist.github.com/kartikanand/da037568709199ec0bb7f5aa533bb27f.js"></script>
+```c
+static int (*get_func_ptr(BUILTIN_CMD cmd))(const char*, const char**) {
+    switch (cmd) {
+        case BLTIN_CD:
+            return &cd;
+        default:
+            return NULL;
+    }
+}
+```
+
 
 Now the only function left is calling our function through the function pointer,
 which is not very difficult.
 
-<script src="https://gist.github.com/kartikanand/10203907bcdef31a82e6125799c8350e.js"></script>
+```c
+int call_builtin(BUILTIN_CMD cmd, const char **args) {
+    int (*func_ptr)(const char*, const char**) = get_func_ptr(cmd);
+    if (!func_ptr)   return 1;
+
+    int ret = func_ptr(args[0], args);
+    return ret;
+}
+```
+
 
 In the end we’ll have the following file, save this as `src/builtins.c`
 
-<script src="https://gist.github.com/kartikanand/8508649c037967bd5d4621ae6ac771bc.js"></script>
+```c
+#include <errno.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <string.h>
+#include "builtins.h"
+
+static int cd(const char*, const char **);
+
+static int (*get_func_ptr(BUILTIN_CMD cmd))(const char*, const char**) {
+    switch (cmd) {
+        case BLTIN_CD:
+            return &cd;
+        default:
+            return NULL;
+    }
+}
+
+
+BUILTIN_CMD get_builtin(const char *cmd) {
+    if (!cmd)   return BLTIN_NONE;
+
+    // successively check for each BUILTIN
+    if (strcmp(cmd, "cd") == 0)     return BLTIN_CD;
+
+    return BLTIN_NONE;
+}
+
+
+int call_builtin(BUILTIN_CMD cmd, const char **args) {
+    int (*func_ptr)(const char*, const char**) = get_func_ptr(cmd);
+    if (!func_ptr)   return 1;
+
+    int ret = func_ptr(args[0], args);
+    return ret;
+}
+
+static int cd(const char *cmd, const char **args) {
+    if (!cmd)  return -1;
+
+    int ret = chdir(args[1]);
+    return ret;
+}
+```
+
 
 Now we just need to call our function inside our `eval` function. (Don’t forget
 to include `builtins.h`)
 
-<script src="https://gist.github.com/kartikanand/d8b86183f6d3c130c199935fba6c7e84.js"></script>
+```c
+BUILTIN_CMD cmd = get_builtin(tokens[0]);
+if (cmd != BLTIN_NONE) {
+    call_builtin(cmd, (const char**)tokens);
+
+    free(input_dup);
+    free(tokens);
+    return 0;
+}
+```
+
 
 The final thing to do is change our `Makefile` to start building our `builtins.c
 `file. Just add `$(LIB_DIR)/builtins.o` to the `OBJS` variable

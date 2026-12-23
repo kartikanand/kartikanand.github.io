@@ -22,7 +22,7 @@ npm run build   # build to _site/
 | `index.html`, `me.md`, `projects.html`, `quotes.html` | Top-level pages |
 | `assets/images/projects/` | Project previews, 640×400 WebP |
 | `assets/images/`, `style.css` | Static assets, copied to the output as-is |
-| `.eleventy.js` | Eleventy config: the `posts` collection (posts with `category: blog` that aren't `hidden`, sorted by date), an `inSeries` filter and passthrough copies |
+| `.eleventy.js` | Eleventy config: the `posts` collection (posts with `category: blog` that aren't `hidden`, sorted by date), an `inSeries` filter, the Atom feed at `/feed.xml` and passthrough copies |
 | `netlify.toml` | Build command and Node version for Netlify |
 
 ## Writing a post

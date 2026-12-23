@@ -64,12 +64,61 @@ files). Our `Makefile` will be responsible for creating two more folders when
 build is complete: `lib` (containing object files) and `bin` (containing the
 actual binary).
 
-<script src="https://gist.github.com/kartikanand/cf587ce752824d8ae68e375150ec7b84.js"></script>
+```makefile
+CC=gcc
+
+BIN_DIR=bin
+LIB_DIR=lib
+SRC_DIR=src
+INC_DIR=include
+
+CFLAGS=-I$(INC_DIR) -g
+DEPS=$(wildcard $(INC_DIR)/*.h)
+
+OBJS=$(LIB_DIR)/shell.o
+
+.PHONY: clean
+
+$(BIN_DIR)/msh: $(OBJS) $(SRC_DIR)/main.c
+	@mkdir -p bin ;\
+	$(CC) -o $@ $^ $(CFLAGS)
+
+$(LIB_DIR)/%.o: $(SRC_DIR)/%.c $(DEPS)
+	@mkdir -p lib ;\
+	$(CC) -c -o $@ $< $(CFLAGS)
+
+clean:
+	@rm -rf bin lib
+```
+
 
 Now first we’ll create the **REPL** part our of shell. This will be a do-while
 loop which keeps running unless it encounters an error.
 
-<script src="https://gist.github.com/kartikanand/4bc1750dbf5f6f6ed2db67217d53ae39.js"></script>
+```c
+// Create this in src/main.c
+#include "shell.h"
+
+int main () {
+    int err = 0;
+    do {
+        print_prompt();
+        
+        // read
+        char *input = 0;
+        err = read_line(&input);
+        if(err < 0) break;
+
+        // eval
+        err = eval(input);
+
+        // loop
+    } while (!err);
+
+    return 0;
+}
+```
+
 
 Now we’ll create the `print_prompt`, `read_line`, and `eval` functions.
 
@@ -78,7 +127,12 @@ of our shell and the `>> `symbol. For now we’ll leave it like this, but you ca
 always add stuff to it like the name of user, machine, and/or the current
 working directory.
 
-<script src="https://gist.github.com/kartikanand/d984f0c4f5a8e001d9a35797f77c449a.js"></script>
+```c
+void print_prompt () {
+    printf("msh >> ");
+}
+```
+
 
 The other function that we have the `read_line` function is just a wrapper over
 library functions for getting input string. In this tutorial I’m using the
@@ -91,7 +145,17 @@ use this for our error handling mechanism
 simple to implement for small projects like this one, but for large and
 production level projects look for more robust methods for handling errors.
 
-<script src="https://gist.github.com/kartikanand/ef76069ef0eaab98f4dcdfe2423bd967.js"></script>
+```c
+int read_line (char **input) {
+    size_t len;
+
+    int char_read = getline(input, &len, stdin);
+
+    // For ctrl-D we'll get a char_read of -1
+    return char_read;
+}
+```
+
 
 Now before working out the eval function, we need to make two more functions :
 `strip_line` and `tokenize_line`
@@ -99,7 +163,24 @@ Now before working out the eval function, we need to make two more functions :
 The first `strip_line` function is easy, it’s responsible for removing `\n` from
 the end of line which we’ll get while using our `getline` function before
 
-<script src="https://gist.github.com/kartikanand/2e3b748a068dd62c1fa40d23214a2ebb.js"></script>
+```c
+static void strip_line(char *line) {
+    size_t len = strlen(line);
+    size_t end = len - 1;
+
+    // since 'end' is unsigned, we can't check for greater than 0
+    while (1) {
+        if (line[end] == '\n')  line[end] = '\0';
+        if (end == 0)   break;
+
+        end--;
+    }
+
+    // handle 0 index
+    if (line[end] == '\n')  line[end] = '\0';
+}
+```
+
 
 The next `tokenize_line` is a bit more involved. We’re using `strtok` library
 function for tokenizing our line into individual tokens. For now we’ll rely on
@@ -107,7 +188,32 @@ the `<space>` character as a delimiter. We’ll also create an array of `char*`,
 this will be used for storing pointers to individual tokens. By default, we’ll
 only handle upto 1024 tokens, we’ll create a macro to define this limit.
 
-<script src="https://gist.github.com/kartikanand/ef6c2adae9be7c3475f9b97429728005.js"></script>
+```c
+#define TOKEN_LIMIT 1024
+static int tokenize_line(char *line, char ***tokens) {
+    // clear new lines
+    strip_line(line);
+
+    // by default we support 1024 tokens. Plus one for final NULL pointer
+    (*tokens) = (char**)malloc(sizeof(char*) * TOKEN_LIMIT);
+
+    const char *delim = " ";
+    char *token = strtok(line, delim);
+
+    int num_tokens = 0;
+    while (token) {
+        (*tokens)[num_tokens++] = token;
+
+        // token limit reached
+        if (num_tokens == TOKEN_LIMIT)     return -1;
+
+        token = strtok(NULL, delim);
+    }
+
+    return num_tokens;
+}
+```
+
 
 Let me explain the gory `char ***tokens`. So the `tokens` array is responsible
 for holding `strings`, in C world it would be `char*`. Since `tokens` is an
@@ -151,16 +257,158 @@ corresponding action.
 
 Here’s how it’s done:
 
-<script src="https://gist.github.com/kartikanand/63453355d30771084219f68f25c7fe99.js"></script>
+```c
+int eval (const char *input) {
+    char **tokens;
+
+    // duplicate the input since strtok would modify it
+    char *input_dup = strdup(input);
+
+    int num_tokens = tokenize_line(input_dup, &tokens);
+    if (num_tokens == 0)    return 0;
+    if (num_tokens < 0) {
+        printf("Huge number of tokens\n");
+        return -1;
+    }
+
+    pid_t pid = fork();
+
+    if (pid > 0) {
+        int status;
+        waitpid(pid, &status, 0);
+        free(input_dup);
+        free(tokens);
+
+        if (WIFEXITED(status)) {
+            return 0;
+        } else {
+            return 1;
+        }
+    } else {
+        execvp(tokens[0], tokens);
+    }
+}
+```
+
 
 Now to sum it all up, create a file named `shell.c `in the `src` directory, it
 should look like following :
 
-<script src="https://gist.github.com/kartikanand/280730ba83c31e0aaf03d34116fda3ed.js"></script>
+```c
+#include <errno.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include "shell.h"
+
+
+static void strip_line(char *line) {
+    size_t len = strlen(line);
+    size_t end = len - 1;
+
+    // since 'end' is unsigned, we can't check for greater than 0
+    while (1) {
+        if (line[end] == '\n')  line[end] = '\0';
+        if (end == 0)   break;
+
+        end--;
+    }
+
+    // handle 0 index
+    if (line[end] == '\n')  line[end] = '\0';
+}
+
+
+static int tokenize_line(char *line, char ***tokens) {
+    // clear new lines
+    strip_line(line);
+
+    // by default we support 1024 tokens. Plus one for final NULL pointer
+    (*tokens) = (char**)malloc(sizeof(char*) * TOKEN_LIMIT);
+
+    const char *delim = " ";
+    char *token = strtok(line, delim);
+
+    int num_tokens = 0;
+    while (token) {
+        (*tokens)[num_tokens++] = token;
+
+        // token limit reached
+        if (num_tokens == TOKEN_LIMIT)     return -1;
+
+        token = strtok(NULL, delim);
+    }
+
+    return num_tokens;
+}
+
+
+void print_prompt () {
+    printf("msh >> ");
+}
+
+
+int read_line (char **input) {
+    size_t len;
+
+    int char_read = getline(input, &len, stdin);
+
+    // For ctrl-D we'll get a char_read of -1
+    return char_read;
+}
+
+
+int eval (const char *input) {
+    char **tokens;
+
+    // duplicate the input since strtok would modify it
+    char *input_dup = strdup(input);
+
+    int num_tokens = tokenize_line(input_dup, &tokens);
+    if (num_tokens == 0)    return 0;
+    if (num_tokens < 0) {
+        printf("Huge number of tokens\n");
+        return -1;
+    }
+
+    pid_t pid = fork();
+
+    if (pid > 0) {
+        int status;
+        waitpid(pid, &status, 0);
+        free(input_dup);
+        free(tokens);
+
+        if (WIFEXITED(status)) {
+            return 0;
+        } else {
+            return 1;
+        }
+    } else {
+        execvp(tokens[0], tokens);
+    }
+}
+```
+
 
 In the include directory, create the following file : `shell.h`
 
-<script src="https://gist.github.com/kartikanand/23b381fa5c93ee82c0bf46e2ed31d090.js"></script>
+```c
+#ifndef __SHELL__
+#define __SHELL__
+
+#define TOKEN_LIMIT 1024
+
+void print_prompt ();
+int read_line (char **input);
+int eval (const char *input);
+
+#endif
+```
+
 
 In your working directory, you should have the following directory
 

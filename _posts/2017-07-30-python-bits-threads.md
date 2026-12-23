@@ -28,7 +28,25 @@ pass arguments to that function through this thread we have created. We will
 then call the `join` function in the main process loop so that we can wait for
 our thread to finish
 
-<script src="https://gist.github.com/kartikanand/7b5307cfd85af075a1eb787df9212f7d.js"></script>
+```python
+import threading
+
+# we'll use a Python thread to call this function
+def foo(arg1):
+    print(arg1)
+    
+# using the below syntax you can create a Python thread
+# Note that we need to pass a tuple to args, therefore I've
+# added a comma(,) after the "3", don't forget that
+thread = threading.Target(target=foo, args=(3,))
+
+# starting the thread is no-brainer
+thread.start()
+
+# wait for the thread to finish
+thread.join()
+```
+
 
 We’ll just call our `download_img` function from each thread, telling it to
 download a different picture. One problem we might face now is with the progress
@@ -42,7 +60,14 @@ bar.
 
 This is how we do it :
 
-<script src="https://gist.github.com/kartikanand/cfc6f18f0ebc667ea847962cf3fb7851.js"></script>
+```python
+bar = progressbar.ProgressBar(max_value=len(img_lst))
+
+with lock:
+  bar.update(i)
+  i += 1
+```
+
 
 The `max_value` tells it that we have this many items, when the count reaches
 that number, the progress bar should be at 100%. To update the progress bar,
@@ -50,7 +75,67 @@ we’ll take a lock to increment a variable, and use that variable to update the
 progress bar. The lock is necessary to prevent multiple threads from updating
 the same global variable simultaneously, and not mess up the whole thing.
 
-<script src="https://gist.github.com/kartikanand/4e8ca7e24a4c7b61debb127ff947644c.js"></script>
+```python
+#! /usr/bin/env python
+import os
+import re
+import sys
+import threading
+import progressbar
+import requests
+
+from imgurpython import ImgurClient
+
+regex = re.compile(r'\.(\w+)$')
+def get_extension(link):
+   ext = regex.search(link).group()
+   return ext
+   
+lock = threading.Lock()
+i = 1
+def download_img(img):
+   # If we don't specify global here, Python would complain.
+   # It would assume that "i" and "bar" are two local variables
+   # and we're using them without initialization.
+   # Using the below syntax, all out threads can access 
+   # these global variables
+   global i, bar
+   file_ext = get_extension(img.link)
+   resp = requests.get(img.link, stream=True)
+   
+   # create unique name by combining file id with its extension
+   file_name = img.id + file_ext
+   with open(file_name, ‘wb’) as f:
+      for chunk in resp.iter_content(chunk_size=1024):
+      f.write(chunk)
+   
+   with lock:
+      bar.update(i)
+      i += 1
+      
+try:
+   album_id = sys.argv[1]
+except IndexError:
+   raise Exception(‘Please specify an album id’)
+   
+client_id = os.getenv(‘IMGUR_CLIENT_ID’)
+client_secret = os.getenv(‘IMGUR_CLIENT_SECRET’)
+client = ImgurClient(client_id, client_secret)
+
+img_lst = client.get_album_images(album_id)
+bar = progressbar.ProgressBar(max_value=len(img_lst))
+
+threads = []
+for img in img_lst:
+   t = threading.Thread(target=download_img, args=(img,))
+   threads.append(t)
+   t.start()
+   
+# this is for the main loop to wait for all threads to finish
+for t in threads:
+   t.join()
+```
+
 
 Phew, that was quite some work with locks and all. In the next post, we’ll move
 from these messy threads to the new and shiny **async-await** style for doing

@@ -133,7 +133,69 @@ instruction (but we still need to pop the stack)
 
 And that’s it. Here’s the whole program in its entirety :
 
-<script src="https://gist.github.com/kartikanand/464bd26a8b5a4c0462f551827feba0ea.js"></script>
+```python
+#! /usr/bin/env python
+
+# initialize dc array with 30000 "0"s
+data_array = [0]*30000
+
+# make a list of commands
+program = input().strip()
+
+# program counter
+pc = 0
+
+# data counter
+dc = 0
+
+# stack for storing loop counter
+loop = []
+
+# run forever
+# we can have potential infinite loops
+while (1):
+    try:
+        cmd = program[pc]
+    except IndexError:
+        # we have reached the end
+        break
+
+    if cmd == '+':
+        data_array[dc] += 1
+    elif cmd == '-':
+        data_array[dc] -= 1
+    elif cmd == '>':
+        dc += 1
+    elif cmd == '<':
+        dc -= 1
+    elif cmd == '.':
+        asc = chr(data_array[dc])
+        print (asc, end='', flush=True)
+    elif cmd == ',':
+        ch = input().strip()
+        data_array[dc] = ord(ch)
+    elif cmd == '[':
+        if data_array[dc] == 0:
+            while (program[pc] != ']'):
+                pc += 1
+            continue
+        else:
+            # store the loop program counter
+            # maintain a stack for nested loops
+            loop.append(pc)
+    if cmd == ']':
+        if data_array[dc] != 0:
+            pc = loop.pop()
+            continue
+        loop.pop()
+
+    # move to next command
+    pc += 1
+
+# a new line in the end
+print()
+```
+
 
 And here’ the script running:
 

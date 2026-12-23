@@ -26,4 +26,4 @@ title: me
 
 <h2 class="section-title">say hello</h2>
 
-Don't hesitate to reach out if you'd like to chat. You can find me on [GitHub](https://github.com/kartikanand/).
+Don't hesitate to reach out if you'd like to chat. You can find me on [LinkedIn](https://www.linkedin.com/in/kartikanand1) and [GitHub](https://github.com/kartikanand/).

@@ -48,7 +48,35 @@ we can release the `stdout_redirect` file descriptor.
 Using this process we can create a function `set_streams` which accepts a
 `struct` of three different streams and just redirects each of them.
 
-<script src="https://gist.github.com/kartikanand/23a7ee8f856c18efdc90ea78f4005bca.js"></script>
+```c
+static void set_streams(stream_s streams) {
+    const char* input_stream = streams.input;
+    const char* output_stream = streams.output;
+    const char* err_stream = streams.err;
+
+    if (input_stream) {
+        FILE* stdin_redirect = fopen(input_stream, "r");
+        dup2(fileno(stdin_redirect), fileno(stdin));
+
+        fclose(stdin_redirect);
+    }
+
+    if (output_stream) {
+        FILE* stdout_redirect = fopen(output_stream, "w");
+        dup2(fileno(stdout_redirect), fileno(stdout));
+
+        fclose(stdout_redirect);
+    }
+
+    if (err_stream) {
+        FILE* stderr_redirect = fopen(err_stream, "w");
+        dup2(fileno(stderr_redirect), fileno(stderr));
+
+        fclose(stderr_redirect);
+    }
+}
+```
+
 
 Now the other problem we need to solve is to get the file names for this
 redirection to take place, whenever a user would want to redirect the streams,
@@ -76,7 +104,46 @@ that it is the file name for redirection and not a simple token.
 
 Here’s how it’s done:
 
-<script src="https://gist.github.com/kartikanand/3ab8ec0edb3464f5d6bc06912ab3fa7c.js"></script>
+```c
+STREAM_TYPE stream_type;    
+int is_stream_token = 0;
+int num_tokens = 0;
+while (token) {
+    if (is_stream_token) {
+        switch (stream_type) {
+            case INPUT_STREAM:
+                streams->input = strdup(token);
+                break;
+            case OUTPUT_STREAM:
+                streams->output = strdup(token);
+                break;
+            case ERR_STREAM:
+                streams->err = strdup(token);
+                break;
+        }
+
+        is_stream_token = 0;
+        stream_type = NONE_STREAM;
+    } else if (strcmp(token, ">") == 0) {
+        is_stream_token = 1;
+        stream_type = OUTPUT_STREAM;
+    } else if (strcmp(token, "<") == 0) {
+        is_stream_token = 1;
+        stream_type = INPUT_STREAM;
+    } else if (strcmp(token, ">&") == 0) {
+        is_stream_token = 1;
+        stream_type = ERR_STREAM;
+    } else {
+        (*tokens)[num_tokens++] = token;
+
+        // token limit reached
+        if (num_tokens == TOKEN_LIMIT)     return -1;
+    }
+
+    token = strtok(NULL, delim);
+}
+```
+
 
 Now just run make, and we can redirect streams !
 

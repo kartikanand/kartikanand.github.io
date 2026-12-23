@@ -7,12 +7,25 @@ permalink: "/{{ title | slugify }}/index.html"
     <meta charset="utf-8">
     <meta name=viewport content="width=device-width, initial-scale=1">
     <meta name="google-site-verification" content="V2BHNnTJQxvUbzc-7h7W8AauatZZ86TYHFT_ngjTk8s" />
-    <meta name="description" content="{{ description | default: "Kartik Anand's personal website featuring his professional portfolio, open-source projects, blogs and a collection of his favorite quotes. Learn more about his journey and skills" | escape }}">
+    {% capture summary %}{{ description | default: "Kartik Anand's personal website featuring his professional portfolio, open-source projects, blogs and a collection of his favorite quotes. Learn more about his journey and skills" | escape }}{% endcapture %}
+    <meta name="description" content="{{ summary }}">
     <meta name="keywords" content="Kartik Anand, personal website, portfolio, open-source projects, blogs, quotes, professional journey, skills">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Kartik Anand">
     
     <title>#{{ title }} - kt</title>
+
+    <link rel="canonical" href="https://www.kartikanand.com{{ page.url }}">
+    <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Kartik Anand">
+    <meta property="og:site_name" content="Kartik Anand">
+    <meta property="og:type" content="{% if page.inputPath contains '_posts/' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{% unless page.inputPath contains '_posts/' %}Kartik Anand: {% endunless %}{{ title | escape }}">
+    <meta property="og:description" content="{{ summary }}">
+    <meta property="og:url" content="https://www.kartikanand.com{{ page.url }}">
+    <meta property="og:image" content="https://www.kartikanand.com/assets/images/card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
