@@ -117,7 +117,7 @@
       {
         "name": "Color Palette Tester",
         "category": "Web",
-        "description": "Checks the WCAG contrast ratio of every pair of colors in a palette.",
+        "description": "Paste a palette and see which colors are readable together, with WCAG contrast ratios.",
         "github": "https://github.com/kartikanand/color-palette-tester",
         "live": "https://kartikanand.github.io/color-palette-tester/",
         "image": "/assets/images/projects/color-palette-tester.webp"

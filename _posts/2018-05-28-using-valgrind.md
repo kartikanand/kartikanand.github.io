@@ -152,7 +152,6 @@ Running valgrind on the above test-case should yield something like below:
 
 You can see that valgrind caught both initialized variable on the stack as well as on the heap. You may also notice we got one print of “Hello, World!” owing to the fact that it had some garbage value and the conditional evaluated to true in this particular case.
 
-Valgrind, is not limited to just what I’ve shown above. It can be used for profiling your programs, as well as detecting race conditions in multi-threaded code. It is an indispensable tool for anyone programming in C and C++ as you saw above. You can find more information on using valgrind as a memory error detector as well as the test cases here:
+Valgrind, is not limited to just what I’ve shown above. It can be used for profiling your programs, as well as detecting race conditions in multi-threaded code. It is an indispensable tool for anyone programming in C and C++ as you saw above. You can find more information on using valgrind as a memory error detector here:
 
 - [valgrind manual](http://valgrind.org/docs/manual/mc-manual.html)
-- [using valgrind](https://github.com/kartikanand/using-valgrind)
