@@ -149,20 +149,6 @@
         "terminal": "$ ls *\nbash:\nbash_aliases  bash_profile  bashrc\n\nnvim:\ninit.lua\n\ntmux:\ntmux.conf"
       },
       {
-        "name": "py-tictactoe",
-        "category": "Python",
-        "description": "Tic-tac-toe in the terminal. The best you can do is draw.",
-        "github": "https://github.com/kartikanand/py-tictactoe",
-        "terminal": "$ python tic.py\nEnter Move : 1 1\n\nX 0 0\n0 O 0\n0 0 0\nEnter Move :"
-      },
-      {
-        "name": "pystatic",
-        "category": "Python",
-        "description": "A no-frills, highly opinionated static site generator for Markdown and Jinja templates.",
-        "github": "https://github.com/kartikanand/pystatic",
-        "terminal": "$ ls\ncreate_site.py  layouts  pages\npartials  posts"
-      },
-      {
         "name": "raspi-led-server",
         "category": "Python",
         "description": "A web app to control LEDs connected to a Raspberry Pi.",
