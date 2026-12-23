@@ -4,13 +4,22 @@ title: ramblings
 permalink: "/index.html"
 ---
 
+<p>Notes on Python, C, terminals and the web.</p>
+
+{% assign year = "" %}
+{% for post in collections.posts reversed %}
+{% assign post_year = post.date | date: "%Y" %}
+{% if post_year != year %}
+{% unless forloop.first %}</ul>{% endunless %}
+<h2 class="section-title">{{ post_year }}</h2>
 <ul class="blog-posts">
-    {% for post in collections.posts reversed %}
+{% assign year = post_year %}
+{% endif %}
     <li>
         <a class="blog-post" href="{{ post.url }}">
             <span class="blog-post-title">{{ post.data.title }}</span>
-            <time class="blog-post-date" datetime="{{ post.data.date | date: '%Y-%m-%d' }}">{{ post.data.date | date: "%b %d %Y" }}</time>
+            <time class="blog-post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d" }}</time>
         </a>
     </li>
-    {% endfor %}
-</ul>
+{% if forloop.last %}</ul>{% endif %}
+{% endfor %}

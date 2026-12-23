@@ -1,0 +1,8 @@
+<figure class="quote{% if quote.kind %} {{ quote.kind }}{% endif %}">
+    {% if quote.title %}<h3>{{ quote.title }}</h3>{% endif %}
+    <blockquote>
+        {% for paragraph in quote.paragraphs %}<p>{% for line in paragraph %}<span class="line">{{ line }}</span>{% endfor %}</p>
+        {% endfor %}
+    </blockquote>
+    {% if quote.author %}<figcaption><cite>{{ quote.author }}</cite></figcaption>{% endif %}
+</figure>

@@ -3,12 +3,27 @@ layout: page
 title: me
 ---
 
-Hello! I'm Kartik Anand, a software engineer from [Delhi](https://en.wikipedia.org/wiki/Delhi), India. I'm currently working with [Microsoft](https://en.wikipedia.org/wiki/Microsoft) on the [Edge](https://www.microsoft.com/en-us/edge) browser team. Previously, I worked with [Synopsys](https://en.wikipedia.org/wiki/Synopsys), contributing to the development of two synthesis engines.
+<p class="lede">Hello! I'm Kartik Anand, a software engineer from <a href="https://en.wikipedia.org/wiki/Delhi">Delhi</a>, India. I work on the <a href="https://www.microsoft.com/en-us/edge">Edge</a> browser team at Microsoft.</p>
 
-I hold a Bachelor's degree in engineering from [Punjab Engineering College](https://en.wikipedia.org/wiki/Punjab_Engineering_College), Chandigarh, and a Master's degree in Computer sciences from the [University of Wisconsin-Madison](https://en.wikipedia.org/wiki/University_of_Wisconsin%E2%80%93Madison).
+<h2 class="section-title">work</h2>
+<dl class="facts">
+    <div><dt>Now</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Microsoft">Microsoft</a></strong>Software engineer on the Edge browser team.</dd></div>
+    <div><dt>Previously</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Synopsys">Synopsys</a></strong>Contributed to the development of two synthesis engines.</dd></div>
+</dl>
 
-In my free time, I enjoy exploring new frameworks and technologies and creating small projects hosted on Github. You can check out some of my projects on my website or visit my [Github profile](https://github.com/kartikanand/) for more. I'm always eager to stay up-to-date with the latest trends in tech and push the boundaries.
+<h2 class="section-title">education</h2>
+<dl class="facts">
+    <div><dt>Master's</dt><dd><strong><a href="https://en.wikipedia.org/wiki/University_of_Wisconsin%E2%80%93Madison">University of Wisconsin-Madison</a></strong>Computer sciences</dd></div>
+    <div><dt>Bachelor's</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Punjab_Engineering_College">Punjab Engineering College</a>, Chandigarh</strong>Engineering</dd></div>
+</dl>
 
-When I need a break from coding, you can find me either cooking up a storm in the kitchen, catching up on my favorite TV shows or movies. Cooking is an art form that I believe brings people together, just like coding does.
+<h2 class="section-title">free time</h2>
+<dl class="facts">
+    <div><dt>At the keyboard</dt><dd>Trying new frameworks and technologies, and building <a href="/projects/">small projects</a>.</dd></div>
+    <div><dt>In the kitchen</dt><dd>Cooking. It's an art form that brings people together, just like coding does.</dd></div>
+    <div><dt>On the couch</dt><dd>Catching up on my favorite TV shows and movies.</dd></div>
+</dl>
 
-That's a little bit about me! Don't hesitate to reach out if you'd like to chat.
+<h2 class="section-title">say hello</h2>
+
+Don't hesitate to reach out if you'd like to chat. You can find me on [GitHub](https://github.com/kartikanand/).

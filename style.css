@@ -8,7 +8,7 @@
 
   --fg: #333;
   --fg-strong: #0a0a0a;
-  --fg-muted: #767676;
+  --fg-muted: #6b6b6b;
   --bg: #fefefe;
   --bg-code: #f5f5f5;
   --line: #e4e4e4;
@@ -22,7 +22,7 @@
   --space-m: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
   --space-l: clamp(2rem, 1.6rem + 2vw, 3rem);
 
-  --measure: 44rem;
+  --measure: 46rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -162,7 +162,19 @@ pre {
 }
 
 .site-header {
-  padding-block: var(--space-l);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem var(--space-m);
+  margin-block-end: var(--space-l);
+  padding-block: var(--space-m) 0.9rem;
+  border-block-end: 2px solid var(--ink);
+}
+
+.brand {
+  font: 700 1.05rem var(--font-head);
+  text-decoration: none;
 }
 
 .nav {
@@ -319,58 +331,149 @@ pre {
   }
 }
 
+/* Section headings shared by the list pages */
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin-block: var(--space-l) var(--space-m);
+  font-size: 1.35rem;
+
+  &::after {
+    content: "";
+    flex: 1;
+    block-size: 2px;
+    background: var(--ink);
+  }
+}
+
 /* Projects */
 
 .projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
-  gap: 1.25rem;
-  margin-block-start: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-inline-size: 0;
-  padding: 1rem 1.1rem;
-  text-decoration: none;
-  background: var(--bg);
+.project {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: var(--space-m);
+  align-items: center;
+  margin: 0;
+  padding-block: 1.5rem;
+  line-height: 1.6;
+
+  & + & { border-block-start: 1px solid var(--line); }
+
+  @media (max-width: 38rem) {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+
+.project-preview {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-code);
   border: 2px solid var(--ink);
   border-radius: 4px;
   box-shadow: 4px 4px 0 var(--ink);
   transition: transform 0.12s, box-shadow 0.12s;
 
-  &:hover,
-  &:focus-visible {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--ink);
+  & img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0;
+  }
+
+  & pre {
+    block-size: 100%;
+    margin: 0;
+    padding: 0.8rem;
+    overflow: hidden;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: #e8e8e8;
+    background: #141414;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
-.card-category {
+a.project-preview:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.project-name { font-size: 1.35rem; }
+
+.project-category {
   font-size: var(--step--1);
   color: var(--fg-muted);
 }
 
-.card-title {
-  font-size: 1.2rem;
-  line-height: 1.2;
+.page .project-description { margin-block: 0.35rem 0.6rem; line-height: 1.6; }
+
+.page .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* About */
+
+.lede {
+  font-size: 1.15em;
+  color: var(--fg-strong);
+}
+
+.facts {
+  margin: 0;
+
+  & > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0 var(--space-m);
+    padding-block: 0.9rem;
+
+    & + div { border-block-start: 1px solid var(--line); }
+
+    @media (max-width: 34rem) { grid-template-columns: 1fr; }
+  }
+
+  & dt { font-size: var(--step--1); line-height: 2; color: var(--fg-muted); }
+  & dd { margin: 0; font-weight: 300; }
+  & dd > strong { display: block; font-weight: 700; }
+  & a { text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 }
 
 /* Quotes */
 
 .quotes {
-  display: grid;
-  gap: var(--space-l);
-  margin-block-start: var(--space-l);
+  columns: 2 17rem;
+  column-gap: 1.5rem;
 }
 
 .quote {
-  & blockquote {
-    padding-inline-start: var(--space-m);
-    border-inline-start: 3px solid var(--ink);
-  }
+  break-inside: avoid;
+  /* room for the hard shadow, which columns would otherwise clip */
+  margin: 0 4px 1.5rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--ink);
+
+  & h3 { font-size: 1.2rem; margin-block-end: 0.5rem; }
 
   & p {
     color: var(--fg-strong);
@@ -380,9 +483,17 @@ pre {
     &:last-child { margin-block-end: 0; }
   }
 
+  & .line { display: block; }
+
+  /* hanging indent, so a wrapped line of verse doesn't look like two */
+  &.poem .line {
+    padding-inline-start: 1.5em;
+    text-indent: -1.5em;
+    font-size: 0.875rem;
+  }
+
   & figcaption {
-    margin-block-start: 0.6rem;
-    padding-inline-start: calc(var(--space-m) + 3px);
+    margin-block-start: 0.8rem;
     font-size: var(--step--1);
     color: var(--fg-muted);
   }

@@ -1,52 +1,208 @@
 [
   {
-    "name": "msh",
-    "category": "Terminal",
-    "url": "https://github.com/kartikanand/msh"
+    "title": "in the browser",
+    "projects": [
+      {
+        "name": "Wikilooper",
+        "category": "Web",
+        "description": "Follow the first link of any Wikipedia article, over and over, and see if you end up at Philosophy.",
+        "github": "https://github.com/kartikanand/wikilooper",
+        "live": "https://kartikanand.github.io/wikilooper/",
+        "image": "/assets/images/projects/wikilooper.webp"
+      },
+      {
+        "name": "Wikipedia Loop Game",
+        "category": "Game",
+        "description": "Click through Wikipedia links and get back to the starting article in exactly the target number of steps.",
+        "github": "https://github.com/kartikanand/wiki-loop-game",
+        "live": "https://kartikanand.github.io/wiki-loop-game/",
+        "image": "/assets/images/projects/wiki-loop-game.webp"
+      },
+      {
+        "name": "Eat Out",
+        "category": "Web",
+        "description": "Can't decide where to eat? Picks a random restaurant, café or fast-food place near you.",
+        "github": "https://github.com/kartikanand/eat-out",
+        "live": "https://kartikanand.github.io/eat-out/",
+        "image": "/assets/images/projects/eat-out.webp"
+      },
+      {
+        "name": "Game of Life",
+        "category": "Simulation",
+        "description": "Conway's Game of Life. Draw on the board, load a preset and press play.",
+        "github": "https://github.com/kartikanand/game-of-life",
+        "live": "https://kartikanand.github.io/game-of-life/",
+        "image": "/assets/images/projects/game-of-life.webp"
+      },
+      {
+        "name": "video2pixel",
+        "category": "Web",
+        "description": "Turn your webcam into retro pixel art, coloured with any Lospec palette.",
+        "github": "https://github.com/kartikanand/video2pixel",
+        "live": "https://kartikanand.github.io/video2pixel/",
+        "image": "/assets/images/projects/video2pixel.webp"
+      },
+      {
+        "name": "img2art",
+        "category": "Web",
+        "description": "Turn images into ASCII art, then copy the result or download it.",
+        "github": "https://github.com/kartikanand/img2art",
+        "live": "https://kartikanand.github.io/img2art/",
+        "image": "/assets/images/projects/img2art.webp"
+      },
+      {
+        "name": "New Tab Quote",
+        "category": "Chrome extension",
+        "description": "A quiet new tab page: one quote at a time, on coloured paper.",
+        "github": "https://github.com/kartikanand/ext-newtab-quote",
+        "live": "https://kartikanand.github.io/ext-newtab-quote/",
+        "image": "/assets/images/projects/ext-newtab-quote.webp"
+      },
+      {
+        "name": "Bookmark Stats",
+        "category": "Chrome extension",
+        "description": "See which websites you bookmark the most, what you saved twice and which links are still on http.",
+        "github": "https://github.com/kartikanand/chrome-bookmarks-analyzer",
+        "live": "https://kartikanand.github.io/chrome-bookmarks-analyzer/",
+        "image": "/assets/images/projects/chrome-bookmarks-analyzer.webp"
+      },
+      {
+        "name": "Tic Tac Toe",
+        "category": "Game",
+        "description": "Play against an unbeatable computer opponent that uses the minimax algorithm.",
+        "github": "https://github.com/kartikanand/tictactoe",
+        "live": "https://kartikanand.github.io/tictactoe/",
+        "image": "/assets/images/projects/tictactoe.webp"
+      },
+      {
+        "name": "Movie Stats",
+        "category": "Web",
+        "description": "List the movies you've watched and see your top genres, actors and directors.",
+        "github": "https://github.com/kartikanand/movie-stats",
+        "live": "https://kartikanand.github.io/movie-stats/",
+        "image": "/assets/images/projects/movie-stats.webp"
+      },
+      {
+        "name": "Imgur Downloader",
+        "category": "Web",
+        "description": "Paste an Imgur link, preview the images and download the ones you pick as a ZIP.",
+        "github": "https://github.com/kartikanand/imgur-downloader",
+        "live": "https://kartikanand.github.io/imgur-downloader/",
+        "image": "/assets/images/projects/imgur-downloader.webp"
+      },
+      {
+        "name": "Holiday Market Manager",
+        "category": "Web",
+        "description": "Inventory and point of sale for a craft market stall, all in the browser.",
+        "github": "https://github.com/kartikanand/market-manager",
+        "live": "https://kartikanand.github.io/market-manager/",
+        "image": "/assets/images/projects/market-manager.webp"
+      },
+      {
+        "name": "Attendance",
+        "category": "Web",
+        "description": "A mobile-friendly tracker for email and photo consent at workshops.",
+        "github": "https://github.com/kartikanand/attendance",
+        "live": "https://kartikanand.github.io/attendance/",
+        "image": "/assets/images/projects/attendance.webp"
+      },
+      {
+        "name": "This Website",
+        "category": "Web",
+        "description": "A blog, some projects and a few quotes. Built with Eleventy and plain CSS.",
+        "github": "https://github.com/kartikanand/kartikanand.github.io",
+        "live": "https://www.kartikanand.com/",
+        "image": "/assets/images/projects/kartikanand.github.io.webp"
+      },
+      {
+        "name": "Brick Breaker Xtreme",
+        "category": "Game",
+        "description": "The classic brick breaker, built with p5.js.",
+        "github": "https://github.com/kartikanand/brickbreaker",
+        "image": "/assets/images/projects/brickbreaker.webp"
+      },
+      {
+        "name": "SnakeJs",
+        "category": "Game",
+        "description": "Snake in plain JavaScript on a canvas. A work in progress.",
+        "github": "https://github.com/kartikanand/snakejs",
+        "image": "/assets/images/projects/snakejs.webp"
+      },
+      {
+        "name": "Color Palette Tester",
+        "category": "Web",
+        "description": "Checks the WCAG contrast ratio of every pair of colors in a palette.",
+        "github": "https://github.com/kartikanand/color-palette-tester",
+        "image": "/assets/images/projects/color-palette-tester.webp"
+      }
+    ]
   },
   {
-    "name": "dotfiles",
-    "category": "Terminal",
-    "url": "https://github.com/kartikanand/dotfiles"
-  },
-  {
-    "name": "Outing Box",
-    "category": "Web",
-    "url": "https://github.com/kartikanand/outing-box"
-  },
-  {
-    "name": "Eat Out",
-    "category": "Web",
-    "url": "https://github.com/kartikanand/eat-out"
-  },
-  {
-    "name": "Wikilooper",
-    "category": "Web",
-    "url": "https://github.com/kartikanand/wikilooper"
-  },
-  {
-    "name": "Game of Life automaton",
-    "category": "Web",
-    "url": "https://github.com/kartikanand/game-of-life"
-  },
-  {
-    "name": "This Website",
-    "category": "Web",
-    "url": "https://github.com/kartikanand/kartikanand.github.io"
-  },
-  {
-    "name": "Python Imgur Album downloader",
-    "category": "Python",
-    "url": "https://github.com/kartikanand/imgur-downloader"
-  },
-  {
-    "name": "Chrome bookmarks analyzer",
-    "category": "Chrome Extension",
-    "url": "https://github.com/kartikanand/chrome-bookmarks-analyzer"
-  },
-  {
-    "name": "TicTacToe MiniMax",
-    "category": "Game Theory",
-    "url": "https://github.com/kartikanand/tictactoe"
+    "title": "in the terminal & elsewhere",
+    "projects": [
+      {
+        "name": "msh",
+        "category": "C",
+        "description": "A small Unix shell, written to learn how shells work.",
+        "github": "https://github.com/kartikanand/msh",
+        "terminal": "$ ./bin/msh\nwelcome to msh - the modern shell v0.1\nmsh >> echo hello from msh\nhello from msh\nmsh >>"
+      },
+      {
+        "name": "CHIP-8 Emulator",
+        "category": "C++",
+        "description": "The classic CHIP-8 instruction set with a 64×32 display, using SFML for graphics and input.",
+        "github": "https://github.com/kartikanand/chip8-emulator",
+        "terminal": "$ brew install sfml@2\n$ make\n$ ./chip8 <rom_file.ch8>"
+      },
+      {
+        "name": "dotfiles",
+        "category": "Config",
+        "description": "My shell, tmux and Neovim configuration.",
+        "github": "https://github.com/kartikanand/dotfiles",
+        "terminal": "$ ls *\nbash:\nbash_aliases  bash_profile  bashrc\n\nnvim:\ninit.lua\n\ntmux:\ntmux.conf"
+      },
+      {
+        "name": "py-tictactoe",
+        "category": "Python",
+        "description": "Tic-tac-toe in the terminal. The best you can do is draw.",
+        "github": "https://github.com/kartikanand/py-tictactoe",
+        "terminal": "$ python tic.py\nEnter Move : 1 1\n\nX 0 0\n0 O 0\n0 0 0\nEnter Move :"
+      },
+      {
+        "name": "wikilooper-cli",
+        "category": "Python",
+        "description": "The command-line version of Wikilooper.",
+        "github": "https://github.com/kartikanand/wikilooper-cli",
+        "terminal": "$ python main.py\nEnter Starting wiki topic : Coffee"
+      },
+      {
+        "name": "news-cli",
+        "category": "Python",
+        "description": "Google News headlines in your terminal.",
+        "github": "https://github.com/kartikanand/news-cli",
+        "terminal": "$ pip install requests feedparser\n$ python main.py"
+      },
+      {
+        "name": "moviefetch",
+        "category": "Python",
+        "description": "Looks up a movie by name with the OMDb API. A work in progress.",
+        "github": "https://github.com/kartikanand/moviefetch",
+        "terminal": "$ export OMDB_API_KEY=<your key>\n$ python moviefetch.py \"The Matrix\""
+      },
+      {
+        "name": "pystatic",
+        "category": "Python",
+        "description": "A no-frills, highly opinionated static site generator for Markdown and Jinja templates.",
+        "github": "https://github.com/kartikanand/pystatic",
+        "terminal": "$ ls\ncreate_site.py  layouts  pages\npartials  posts"
+      },
+      {
+        "name": "raspi-led-server",
+        "category": "Python",
+        "description": "A web app to control LEDs connected to a Raspberry Pi.",
+        "github": "https://github.com/kartikanand/raspi-led-server",
+        "terminal": "POST /led\n{\n  \"device\": \"led\",\n  \"status\": \"on\"\n}"
+      }
+    ]
   }
 ]

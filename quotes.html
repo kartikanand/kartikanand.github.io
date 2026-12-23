@@ -3,14 +3,14 @@ layout: page
 title: quotes
 ---
 
+<p>Words I keep coming back to.</p>
+
+<h2 class="section-title">thoughts</h2>
 <div class="quotes">
-    {% for quote in quotes %}
-    <figure class="quote">
-        <blockquote>
-            {% for paragraph in quote.paragraphs %}<p>{% for line in paragraph %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
-            {% endfor %}
-        </blockquote>
-        {% if quote.author %}<figcaption><cite>{{ quote.author }}</cite></figcaption>{% endif %}
-    </figure>
-    {% endfor %}
+    {% for quote in quotes %}{% unless quote.kind == 'poem' %}{% render "quote.html", quote: quote %}{% endunless %}{% endfor %}
+</div>
+
+<h2 class="section-title">poems</h2>
+<div class="quotes">
+    {% for quote in quotes %}{% if quote.kind == 'poem' %}{% render "quote.html", quote: quote %}{% endif %}{% endfor %}
 </div>

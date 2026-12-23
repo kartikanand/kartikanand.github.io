@@ -93,7 +93,8 @@
         "The last few steps you’ll have to take alone."
       ]
     ],
-    "author": "Shel Silverstein"
+    "author": "Shel Silverstein",
+    "kind": "poem"
   },
   {
     "paragraphs": [
@@ -108,7 +109,8 @@
         "And never knew."
       ]
     ],
-    "author": "Shel Silverstein"
+    "author": "Shel Silverstein",
+    "kind": "poem"
   },
   {
     "paragraphs": [
@@ -123,13 +125,11 @@
         "ANYTHING can be"
       ]
     ],
-    "author": "Shel Silverstein"
+    "author": "Shel Silverstein",
+    "kind": "poem"
   },
   {
     "paragraphs": [
-      [
-        "The Voice"
-      ],
       [
         "There is a voice inside of you",
         "that whispers all day long,",
@@ -141,7 +141,9 @@
         "the voice that speaks inside."
       ]
     ],
-    "author": "Shel Silverstein"
+    "author": "Shel Silverstein",
+    "kind": "poem",
+    "title": "The Voice"
   },
   {
     "paragraphs": [
@@ -152,7 +154,8 @@
         "Someone better—maybe YOU!"
       ]
     ],
-    "author": "Shel Silverstein"
+    "author": "Shel Silverstein",
+    "kind": "poem"
   },
   {
     "paragraphs": [
@@ -167,6 +170,7 @@
         "I’ve had to make myself."
       ]
     ],
-    "author": "Shel Silverstein"
+    "author": "Shel Silverstein",
+    "kind": "poem"
   }
 ]

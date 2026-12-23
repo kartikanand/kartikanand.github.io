@@ -1,13 +1,29 @@
 ---
 layout: page
 title: projects
+description: "Projects by Kartik Anand: web apps, games, Chrome extensions and command-line tools, with previews, source code and live links."
 ---
 
-<div class="projects">
-    {% for project in projects %}
-    <a class="card" href="{{ project.url }}">
-        <span class="card-category">{{ project.category }}</span>
-        <h2 class="card-title">{{ project.name }}</h2>
-    </a>
+<p>Things I've built, mostly for fun. The source for all of them is on <a href="https://github.com/kartikanand">GitHub</a>.</p>
+
+{% for group in projects %}
+<h2 class="section-title">{{ group.title | escape }}</h2>
+<ul class="projects">
+    {% for project in group.projects %}
+    <li class="project">
+        {% if project.live %}<a class="project-preview" href="{{ project.live }}" tabindex="-1" aria-hidden="true">{% else %}<div class="project-preview" aria-hidden="true">{% endif %}
+            {% if project.image %}<img src="{{ project.image }}" alt="" width="640" height="400" loading="lazy">{% else %}<pre>{{ project.terminal | escape }}</pre>{% endif %}
+        {% if project.live %}</a>{% else %}</div>{% endif %}
+        <div>
+            <h3 class="project-name">{{ project.name }}</h3>
+            <span class="project-category">{{ project.category }}</span>
+            <p class="project-description">{{ project.description }}</p>
+            <p class="project-links">
+                {% if project.live %}<a href="{{ project.live }}" aria-label="{{ project.name }}: website">website ↗</a>{% endif %}
+                <a href="{{ project.github }}" aria-label="{{ project.name }}: GitHub">github ↗</a>
+            </p>
+        </div>
+    </li>
     {% endfor %}
-</div>
+</ul>
+{% endfor %}
