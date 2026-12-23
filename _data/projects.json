@@ -119,6 +119,7 @@
         "category": "Web",
         "description": "Checks the WCAG contrast ratio of every pair of colors in a palette.",
         "github": "https://github.com/kartikanand/color-palette-tester",
+        "live": "https://kartikanand.github.io/color-palette-tester/",
         "image": "/assets/images/projects/color-palette-tester.webp"
       }
     ]
@@ -153,13 +154,6 @@
         "description": "Tic-tac-toe in the terminal. The best you can do is draw.",
         "github": "https://github.com/kartikanand/py-tictactoe",
         "terminal": "$ python tic.py\nEnter Move : 1 1\n\nX 0 0\n0 O 0\n0 0 0\nEnter Move :"
-      },
-      {
-        "name": "moviefetch",
-        "category": "Python",
-        "description": "Looks up a movie by name with the OMDb API. A work in progress.",
-        "github": "https://github.com/kartikanand/moviefetch",
-        "terminal": "$ export OMDB_API_KEY=<your key>\n$ python moviefetch.py \"The Matrix\""
       },
       {
         "name": "pystatic",
