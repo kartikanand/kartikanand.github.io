@@ -23,6 +23,7 @@
   --space-l: clamp(2rem, 1.6rem + 2vw, 3rem);
 
   --measure: 46rem;
+  --wide: 72rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -137,8 +138,16 @@ pre {
 /* Layout */
 
 .wrapper-large {
-  inline-size: min(100% - 2 * var(--space-m), var(--measure));
+  inline-size: min(100% - 2 * var(--space-m), var(--wide));
   margin-inline: auto;
+}
+
+/* The header spans the wide column on every page, so it never jumps. Text stays at a readable width. */
+main {
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+
+  &:has(.projects) { max-inline-size: none; }
 }
 
 .site-header {
@@ -332,32 +341,39 @@ pre {
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+  gap: 3rem 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @media (min-width: 40rem) { --columns: 2; }
+  @media (min-width: 62rem) { --columns: 3; }
+
+  /* A set of four fills one row instead of leaving a card on its own */
+  &:has(> :nth-child(4):last-child) {
+    @media (min-width: 62rem) { --columns: 4; }
+  }
 }
+
+.projects + .section-title { margin-block-start: 4.5rem; }
 
 .project {
   display: flex;
   flex-direction: column;
   margin: 0;
-  overflow: hidden;
   line-height: 1.6;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  transition: border-color 0.2s;
-
-  &:hover { border-color: var(--fg-muted); }
 }
 
 .project-preview {
   display: block;
   aspect-ratio: 16 / 10;
+  margin-block-end: 1rem;
   overflow: hidden;
   background: var(--bg-code);
-  border-block-end: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.2s;
 
   & img {
     display: block;
@@ -373,37 +389,66 @@ pre {
     margin: 0;
     padding: 1rem;
     overflow: hidden;
-    font-size: 0.8rem;
-    line-height: 1.5;
+    font-size: 0.75rem;
+    line-height: 1.55;
     white-space: pre-wrap;
     border: 0;
     border-radius: 0;
   }
 }
 
-.project-body {
+.project:hover .project-preview { border-color: var(--fg-muted); }
+
+.project-heading {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1rem 1.1rem 1.1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
 }
 
-.project-name { font-size: 1.25rem; }
+.project-name { font-size: 1.2rem; }
+
+/* Specific enough to win over the link style for lists in prose */
+.page .projects {
+  & .project-name a {
+    font-weight: 700;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s;
+
+    &:hover { text-decoration-color: currentColor; }
+  }
+
+  & .project-links a {
+    font-weight: 400;
+    color: var(--fg-muted);
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line);
+    transition: color 0.2s, text-decoration-color 0.2s;
+
+    &:hover { color: var(--fg-strong); text-decoration-color: currentColor; }
+  }
+}
 
 .project-category {
-  font-size: var(--step--1);
+  flex: none;
+  font-size: 0.75rem;
   color: var(--fg-muted);
 }
 
-.page .project-description { margin-block: 0.4rem 0.9rem; font-size: 0.9rem; line-height: 1.6; }
+.page .project-description {
+  margin-block: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
 
 .page .project-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.25rem;
+  gap: 1.25rem;
   /* line the links up along the bottom of each row */
   margin: auto 0 0;
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
 }
 
 /* About */
