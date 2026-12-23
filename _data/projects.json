@@ -115,20 +115,6 @@
         "image": "/assets/images/projects/kartikanand.github.io.webp"
       },
       {
-        "name": "Brick Breaker Xtreme",
-        "category": "Game",
-        "description": "The classic brick breaker, built with p5.js.",
-        "github": "https://github.com/kartikanand/brickbreaker",
-        "image": "/assets/images/projects/brickbreaker.webp"
-      },
-      {
-        "name": "SnakeJs",
-        "category": "Game",
-        "description": "Snake in plain JavaScript on a canvas. A work in progress.",
-        "github": "https://github.com/kartikanand/snakejs",
-        "image": "/assets/images/projects/snakejs.webp"
-      },
-      {
         "name": "Color Palette Tester",
         "category": "Web",
         "description": "Checks the WCAG contrast ratio of every pair of colors in a palette.",
