@@ -124,9 +124,8 @@ pre {
   font-size: 0.85rem;
   line-height: 1.6;
   background: var(--bg-code);
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
 
   & code {
     padding: 0;
@@ -150,7 +149,7 @@ pre {
   gap: 0.6rem var(--space-m);
   margin-block-end: var(--space-l);
   padding-block: var(--space-m) 0.9rem;
-  border-block-end: 2px solid var(--ink);
+  border-block-end: 1px solid var(--line);
 }
 
 .brand {
@@ -324,34 +323,33 @@ pre {
   &::after {
     content: "";
     flex: 1;
-    block-size: 2px;
-    background: var(--ink);
+    block-size: 1px;
+    background: var(--line);
   }
 }
 
 /* Projects */
 
 .projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .project {
-  display: grid;
-  grid-template-columns: 15rem 1fr;
-  gap: var(--space-m);
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   margin: 0;
-  padding-block: 1.5rem;
+  overflow: hidden;
   line-height: 1.6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: border-color 0.2s;
 
-  & + & { border-block-start: 1px solid var(--line); }
-
-  @media (max-width: 38rem) {
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
-  }
+  &:hover { border-color: var(--fg-muted); }
 }
 
 .project-preview {
@@ -359,10 +357,7 @@ pre {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--bg-code);
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  box-shadow: 4px 4px 0 var(--ink);
-  transition: transform 0.12s, box-shadow 0.12s;
+  border-block-end: 1px solid var(--line);
 
   & img {
     display: block;
@@ -376,38 +371,38 @@ pre {
   & pre {
     block-size: 100%;
     margin: 0;
-    padding: 0.8rem;
+    padding: 1rem;
     overflow: hidden;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     line-height: 1.5;
     white-space: pre-wrap;
-    color: #e8e8e8;
-    background: #141414;
     border: 0;
     border-radius: 0;
-    box-shadow: none;
   }
 }
 
-a.project-preview:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.1rem 1.1rem;
 }
 
-.project-name { font-size: 1.35rem; }
+.project-name { font-size: 1.25rem; }
 
 .project-category {
   font-size: var(--step--1);
   color: var(--fg-muted);
 }
 
-.page .project-description { margin-block: 0.35rem 0.6rem; line-height: 1.6; }
+.page .project-description { margin-block: 0.4rem 0.9rem; font-size: 0.9rem; line-height: 1.6; }
 
 .page .project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 1.25rem;
-  margin: 0;
+  /* line the links up along the bottom of each row */
+  margin: auto 0 0;
   font-size: 0.9rem;
 }
 
@@ -440,25 +435,20 @@ a.project-preview:hover {
 
 /* Quotes */
 
-.quotes {
-  columns: 2 17rem;
-  column-gap: 1.5rem;
-}
-
 .quote {
-  break-inside: avoid;
-  /* room for the hard shadow, which columns would otherwise clip */
-  margin: 0 4px 1.5rem 0;
-  padding: 1.1rem 1.25rem;
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  box-shadow: 4px 4px 0 var(--ink);
+  padding-block: 1.75rem;
 
-  & h3 { font-size: 1.2rem; margin-block-end: 0.5rem; }
+  & blockquote { max-inline-size: 38rem; }
+
+  &:first-child { padding-block-start: 0.25rem; }
+  & + & { border-block-start: 1px solid var(--line); }
+
+  & h3 { font-size: 1.2rem; margin-block-end: 0.6rem; }
 
   & p {
+    font-size: 1.05rem;
     color: var(--fg-strong);
-    line-height: 1.7;
+    line-height: 1.75;
     margin-block-end: 1em;
 
     &:last-child { margin-block-end: 0; }
@@ -470,11 +460,10 @@ a.project-preview:hover {
   &.poem .line {
     padding-inline-start: 1.5em;
     text-indent: -1.5em;
-    font-size: 0.875rem;
   }
 
   & figcaption {
-    margin-block-start: 0.8rem;
+    margin-block-start: 0.7rem;
     font-size: var(--step--1);
     color: var(--fg-muted);
   }

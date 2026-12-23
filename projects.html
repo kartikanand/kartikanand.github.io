@@ -14,7 +14,7 @@ description: "Projects by Kartik Anand: web apps, games, Chrome extensions and c
         {% if project.live %}<a class="project-preview" href="{{ project.live }}" tabindex="-1" aria-hidden="true">{% else %}<div class="project-preview" aria-hidden="true">{% endif %}
             {% if project.image %}<img src="{{ project.image }}" alt="" width="640" height="400" loading="lazy">{% else %}<pre>{{ project.terminal | escape }}</pre>{% endif %}
         {% if project.live %}</a>{% else %}</div>{% endif %}
-        <div>
+        <div class="project-body">
             <h3 class="project-name">{{ project.name }}</h3>
             <span class="project-category">{{ project.category }}</span>
             <p class="project-description">{{ project.description }}</p>
