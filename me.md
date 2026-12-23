@@ -8,7 +8,7 @@ title: me
 <h2 class="section-title">work</h2>
 <dl class="facts">
     <div><dt>Now</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Microsoft">Microsoft</a></strong>Software engineer on the Edge browser team.</dd></div>
-    <div><dt>Previously</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Synopsys">Synopsys</a></strong>Contributed to the development of two synthesis engines.</dd></div>
+    <div><dt>Previously</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Synopsys">Synopsys</a></strong>Worked on the synthesis engines used by SpyGlass and ZeBu.</dd></div>
 </dl>
 
 <h2 class="section-title">education</h2>
@@ -20,7 +20,7 @@ title: me
 <h2 class="section-title">free time</h2>
 <dl class="facts">
     <div><dt>At the keyboard</dt><dd>Trying new frameworks and technologies, and building <a href="/projects/">small projects</a>.</dd></div>
-    <div><dt>In the kitchen</dt><dd>Cooking. It's an art form that brings people together, just like coding does.</dd></div>
+    <div><dt>In the kitchen</dt><dd>Cooking. Like coding, it's about the joy of building things.</dd></div>
     <div><dt>On the couch</dt><dd>Catching up on my favorite TV shows and movies.</dd></div>
 </dl>
 
