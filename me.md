@@ -14,7 +14,7 @@ title: me
 <h2 class="section-title">education</h2>
 <dl class="facts">
     <div><dt>Master's</dt><dd><strong><a href="https://en.wikipedia.org/wiki/University_of_Wisconsin%E2%80%93Madison">University of Wisconsin-Madison</a></strong>Computer sciences</dd></div>
-    <div><dt>Bachelor's</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Punjab_Engineering_College">Punjab Engineering College</a>, Chandigarh</strong>Engineering</dd></div>
+    <div><dt>Bachelor's</dt><dd><strong><a href="https://en.wikipedia.org/wiki/Punjab_Engineering_College">Punjab Engineering College</a>, Chandigarh</strong>Electrical engineering</dd></div>
 </dl>
 
 <h2 class="section-title">free time</h2>
