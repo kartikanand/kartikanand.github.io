@@ -155,20 +155,6 @@
         "terminal": "$ python tic.py\nEnter Move : 1 1\n\nX 0 0\n0 O 0\n0 0 0\nEnter Move :"
       },
       {
-        "name": "wikilooper-cli",
-        "category": "Python",
-        "description": "The command-line version of Wikilooper.",
-        "github": "https://github.com/kartikanand/wikilooper-cli",
-        "terminal": "$ python main.py\nEnter Starting wiki topic : Coffee"
-      },
-      {
-        "name": "news-cli",
-        "category": "Python",
-        "description": "Google News headlines in your terminal.",
-        "github": "https://github.com/kartikanand/news-cli",
-        "terminal": "$ pip install requests feedparser\n$ python main.py"
-      },
-      {
         "name": "moviefetch",
         "category": "Python",
         "description": "Looks up a movie by name with the OMDb API. A work in progress.",
